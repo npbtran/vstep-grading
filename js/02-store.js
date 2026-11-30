@@ -39,32 +39,42 @@ function showAuth(msg){
 }
 function showNewPassword(){authBox(`<div class="card auth"><h2>Đặt mật khẩu mới</h2><form id="fNp"><label for="nP">Mật khẩu mới (ít nhất 8 ký tự)</label><input id="nP" type="password" minlength="8" autocomplete="new-password" required><button class="pri" style="margin-top:12px" type="submit">Lưu mật khẩu</button></form><div id="npMsg" class="small"></div></div>`);
   $('#fNp').onsubmit=async ev=>{ev.preventDefault();const {data,error}=await SB.auth.updateUser({password:$('#nP').value});if(error){$('#npMsg').textContent=error.message;return}afterLogin(data.user)}}
+const TERMS_V=2;
+const DISCLAIMER='Điểm và bậc trên site chỉ là ước tính phục vụ dạy học, không phải kết quả thi VSTEP chính thức.';
 function showTerms(p){
   authBox(`<div class="card auth"><h2>Điều khoản sử dụng</h2>
-  <ol class="small terms"><li>Site <b>Sổ chấm VSTEP Writing</b> do TS. Nguyễn Phương Bảo Trân (Khoa Ngoại ngữ, Trường Đại học Cần Thơ) xây dựng và vận hành. Giáo viên được sử dụng miễn phí.</li>
-  <li>Bài viết, điểm, ghi chú lỗi và nhận xét bạn nhập được lưu trên máy chủ Supabase. Mỗi giáo viên chỉ thấy dữ liệu của mình.</li>
-  <li><b>Chủ site có quyền xem toàn bộ dữ liệu bạn nhập</b> để hỗ trợ kỹ thuật, cải tiến site và tổng hợp thống kê chung.</li>
-  <li>Không nhập họ tên, MSSV hay thông tin định danh sinh viên khi chưa được sinh viên đồng ý; nên dùng mã bài (ví dụ SV 07).</li>
-  <li>Dữ liệu chỉ được dùng cho nghiên cứu công bố khi có sự đồng ý của giáo viên sở hữu dữ liệu và của sinh viên.</li>
-  <li>Bạn có thể xuất sao lưu và yêu cầu chủ site xóa tài khoản cùng dữ liệu bất cứ lúc nào.</li></ol>
+  <ol class="small terms"><li>Site <b>Sổ chấm VSTEP Writing</b> do TS. Nguyễn Phương Bảo Trân (Khoa Ngoại ngữ, Trường Đại học Cần Thơ) xây dựng và vận hành để hỗ trợ dạy học. Giáo viên được sử dụng miễn phí sau khi chủ site duyệt tài khoản.</li>
+  <li>Dữ liệu bạn nhập (bài viết, điểm, ghi chú lỗi, nhận xét) được lưu trên máy chủ Supabase đặt tại Singapore. Mỗi giáo viên chỉ thấy dữ liệu của mình.</li>
+  <li><b>Chủ site có quyền xem dữ liệu bạn nhập</b> để hỗ trợ kỹ thuật, cải tiến site và tổng hợp thống kê chung. Mỗi lần chủ site mở dữ liệu của bạn đều được ghi nhật ký; bạn xem nhật ký này trong mục Tài khoản.</li>
+  <li><b>Không nhập họ tên, MSSV, email hay thông tin định danh sinh viên.</b> Chỉ dùng mã bài (ví dụ SV 07). Bạn tự giữ bảng đối chiếu mã với tên.</li>
+  <li>Dữ liệu chỉ được dùng cho nghiên cứu công bố khi có sự đồng ý bằng văn bản của giáo viên sở hữu dữ liệu và của sinh viên, theo quy định đạo đức nghiên cứu của trường.</li>
+  <li>${esc(DISCLAIMER)} Không dùng các con số này để cấp chứng nhận hay công bố kết quả thi.</li>
+  <li>Không nhập đề thi, đáp án hay tài liệu chấm thi bảo mật vào site.</li>
+  <li>Bạn có quyền xuất toàn bộ dữ liệu của mình, tự xóa dữ liệu bất cứ lúc nào (mục Xuất dữ liệu), và yêu cầu chủ site xóa tài khoản.</li></ol>
   <form id="fTerm"><div class="fl"><div><label for="tN">Họ tên giáo viên</label><input id="tN" required value="${esc(p&&p.display_name||'')}"></div><div><label for="tS">Đơn vị</label><input id="tS" value="${esc(p&&p.school||'')}"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ink)"><input type="checkbox" id="tOk" required style="width:auto;min-height:0">Tôi đã đọc và đồng ý với các điều khoản trên.</label>
-  <div class="row" style="margin-top:12px"><button class="pri" type="submit">Bắt đầu sử dụng</button><button type="button" id="tOut">Đăng xuất</button></div></form><div id="tMsg" class="small"></div></div>`);
+  <div class="row" style="margin-top:12px"><button class="pri" type="submit">Đồng ý và tiếp tục</button><button type="button" id="tOut">Đăng xuất</button></div></form><div id="tMsg" class="small"></div></div>`);
   $('#tOut').onclick=()=>SB.auth.signOut();
-  $('#fTerm').onsubmit=async ev=>{ev.preventDefault();const v={display_name:$('#tN').value.trim(),school:$('#tS').value.trim(),agreed_at:new Date().toISOString()};
-    const {error}=p?await SB.from('grading_profiles').update(v).eq('id',ME.id):await SB.from('grading_profiles').insert(Object.assign({id:ME.id,email:ME.email},v));
+  $('#fTerm').onsubmit=async ev=>{ev.preventDefault();const v={display_name:$('#tN').value.trim(),school:$('#tS').value.trim(),agreed_at:new Date().toISOString(),terms_version:TERMS_V};
+    const {error}=p?await SB.from('grading_profiles').update(v).eq('id',ME.id):await SB.from('grading_profiles').insert(Object.assign({id:ME.id},v));
     if(error){$('#tMsg').textContent='Chưa lưu được: '+error.message;return}afterLogin(ME)};
+}
+function showPending(p){
+  authBox(`<div class="card auth"><h2>Tài khoản đang chờ duyệt</h2><p>Chào ${esc(p.display_name||'')}. Tài khoản <b>${esc(ME.email||'')}</b> đã được tạo. Chủ site sẽ duyệt trước khi bạn lưu được dữ liệu.</p><p class="small muted">Hãy báo cho TS. Nguyễn Phương Bảo Trân (Khoa Ngoại ngữ, Trường Đại học Cần Thơ) rằng bạn đã đăng ký.</p><div class="row"><button class="pri" id="pRe">Kiểm tra lại</button><button id="pOut">Đăng xuất</button></div></div>`);
+  $('#pRe').onclick=()=>afterLogin(ME);$('#pOut').onclick=()=>SB.auth.signOut();
 }
 async function afterLogin(user){
   ME=user;const {data:p}=await SB.from('grading_profiles').select('*').eq('id',user.id).maybeSingle();
-  if(!p||!p.agreed_at){showTerms(p);return}
+  if(!p||!p.agreed_at||(p.terms_version||0)<TERMS_V){showTerms(p);return}
+  if(!p.approved&&!p.is_admin){showPending(p);return}
   PROFILE=p;renderAccount();setSave('Đang tải dữ liệu…',true);
   try{await loadData(user.id);setSave('Đã đồng bộ',true)}catch(e){setSave('Không tải được dữ liệu',false)}
   $('#auth').hidden=true;$('main').hidden=false;$('#nav').hidden=false;route();
+  const lb=S.settings.lastBackup;if(Object.keys(S.essays).length&&(!lb||Date.now()-Date.parse(lb)>14*864e5))setTimeout(()=>toast('Đã hơn 14 ngày chưa sao lưu. Vào Xuất dữ liệu → Tải sao lưu (.json).'),1200);
 }
 function renderAccount(){
-  $('#acct').innerHTML=`<span class="small">${esc(PROFILE.display_name||ME.email)}${PROFILE.is_admin?' · <b>chủ site</b>':''}</span><button class="sm" id="acOut">Đăng xuất</button>`;
-  $('#acOut').onclick=()=>SB.auth.signOut();$('#navAdmin').hidden=!PROFILE.is_admin;
+  $('#acct').innerHTML=`<span class="small">${esc(PROFILE.display_name||ME.email)}${PROFILE.is_admin?' · <b>chủ site</b>':''}</span><button class="sm" id="acLog">Nhật ký truy cập</button><button class="sm" id="acOut">Đăng xuất</button>`;
+  $('#acOut').onclick=()=>SB.auth.signOut();$('#acLog').onclick=showAccessLog;$('#navAdmin').hidden=!PROFILE.is_admin;
   const vb=$('#viewas');if(VIEWAS){vb.hidden=false;vb.innerHTML=`Đang xem dữ liệu của <b>${esc(VIEWAS.name)}</b> (chỉ xem). <button class="sm" id="vaBack">Về dữ liệu của tôi</button>`;$('#vaBack').onclick=async()=>{VIEWAS=null;READONLY=false;await loadData(ME.id);renderAccount();go('quantri')}}else vb.hidden=true;
 }
 async function initStore(){
@@ -85,8 +95,14 @@ async function renderAdmin(){
   if(e1||e2){v.innerHTML='<p>Không tải được: '+esc((e1||e2).message)+'</p>';return}
   const by={};rows.forEach(r=>{const o=by[r.owner]||(by[r.owner]={n:0,done:0,grp:new Set(),cls:new Set(),last:''});o.n++;if(DONE(r.status))o.done++;o.grp.add(r.grp);o.cls.add(r.cls);if(r.updated_at>o.last)o.last=r.updated_at});
   v.innerHTML=`<div class="kpis"><div class="kpi"><b>${profs.length}</b><span>giáo viên</span></div><div class="kpi"><b>${rows.length}</b><span>bài viết</span></div><div class="kpi"><b>${pct(rows.filter(r=>DONE(r.status)).length,rows.length)}</b><span>đã chấm xong</span></div><div class="kpi"><b>${new Set(rows.map(r=>r.owner+r.grp)).size}</b><span>nhóm lớp</span></div></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Giáo viên</th><th>Đơn vị</th><th>Email</th><th class="num">Bài</th><th class="num">Đã chấm</th><th>Lớp · nhóm</th><th>Cập nhật</th><th></th></tr></thead><tbody>
-  ${profs.map(p=>{const o=by[p.id]||{n:0,done:0,grp:new Set(),cls:new Set(),last:''};return`<tr><td><b>${esc(p.display_name||'—')}</b>${p.is_admin?' <span class="chip">chủ site</span>':''}</td><td>${esc(p.school||'')}</td><td class="small">${esc(p.email||'')}</td><td class="num">${o.n}</td><td class="num">${o.done}</td><td class="small">${esc([...o.cls].join(', '))} · ${esc([...o.grp].join(', '))}</td><td class="small">${o.last?dt(o.last):'—'}</td><td>${p.id===ME.id?'':`<button class="sm" data-va="${esc(p.id)}" data-nm="${esc(p.display_name||p.email||'')}">Xem dữ liệu</button>`}</td></tr>`}).join('')}</tbody></table></div>
-  <p class="small muted">Khi xem dữ liệu của giáo viên khác, mọi trang (Chấm bài, Dashboard, Học liệu…) hiển thị dữ liệu của họ ở chế độ chỉ xem.</p>`;
-  $$('#vAdmin [data-va]').forEach(b=>b.onclick=async()=>{b.disabled=true;VIEWAS={id:b.dataset.va,name:b.dataset.nm};READONLY=true;try{await loadData(VIEWAS.id)}catch{toast('Không tải được');return}renderAccount();go('dashboard')});
+  <div class="scroll"><table class="stack"><thead><tr><th>Giáo viên</th><th>Đơn vị</th><th>Email</th><th class="num">Bài</th><th class="num">Đã chấm</th><th>Lớp · nhóm</th><th>Cập nhật</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+  ${profs.map(p=>{const o=by[p.id]||{n:0,done:0,grp:new Set(),cls:new Set(),last:''};return`<tr><td><b>${esc(p.display_name||'—')}</b>${p.is_admin?' <span class="chip">chủ site</span>':''}</td><td>${esc(p.school||'')}</td><td class="small">${esc(p.email||'')}</td><td class="num">${o.n}</td><td class="num">${o.done}</td><td class="small">${esc([...o.cls].join(', '))} · ${esc([...o.grp].join(', '))}</td><td class="small">${o.last?dt(o.last):'—'}</td><td>${p.is_admin?'<span class="st st-da">Chủ site</span>':p.approved?`<span class="st st-da">Đã duyệt</span> <button class="sm ghost" data-ap="${esc(p.id)}" data-v="0">Khóa</button>`:`<span class="st st-viet_lai">Chờ duyệt</span> <button class="sm pri" data-ap="${esc(p.id)}" data-v="1">Duyệt</button>`}</td><td>${p.id===ME.id?'':`<button class="sm" data-va="${esc(p.id)}" data-nm="${esc(p.display_name||p.email||'')}">Xem dữ liệu</button>`}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="small muted">Khi xem dữ liệu của giáo viên khác, mọi trang hiển thị dữ liệu của họ ở chế độ chỉ xem, và lần xem được ghi vào nhật ký mà giáo viên đó thấy được. Chỉ mở dữ liệu khi có lý do hỗ trợ hoặc cải tiến site.</p>`;
+  $$('#vAdmin [data-ap]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await SB.rpc('grading_set_approved',{target:b.dataset.ap,val:b.dataset.v==='1'});if(error)toast('Chưa cập nhật được: '+error.message);else toast(b.dataset.v==='1'?'Đã duyệt tài khoản':'Đã khóa tài khoản');renderAdmin()});
+  $$('#vAdmin [data-va]').forEach(b=>b.onclick=async()=>{b.disabled=true;VIEWAS={id:b.dataset.va,name:b.dataset.nm};READONLY=true;const lg=await SB.from('grading_access_log').insert({target:VIEWAS.id});if(lg.error){toast('Không ghi được nhật ký truy cập – dừng mở dữ liệu.');VIEWAS=null;READONLY=false;b.disabled=false;return}try{await loadData(VIEWAS.id)}catch{toast('Không tải được');return}renderAccount();go('dashboard')});
+}
+
+async function showAccessLog(){
+  const {data,error}=await SB.from('grading_access_log').select('admin,target,at').eq('target',ME.id).order('at',{ascending:false}).limit(100);
+  modal(`<h3>Nhật ký truy cập dữ liệu của bạn</h3><p class="small muted">Mỗi dòng là một lần chủ site mở dữ liệu của bạn ở chế độ chỉ xem.</p>${error?'<p>Không tải được nhật ký.</p>':(data.length?`<ul>${data.map(r=>`<li>${dt(r.at)}</li>`).join('')}</ul>`:'<p>Chưa có lần truy cập nào.</p>')}<button id="lgClose">Đóng</button>`);$('#lgClose').onclick=closeModal;
 }
