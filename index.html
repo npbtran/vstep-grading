@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ chấm VSTEP Writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm examiner's workbench — precise, unhurried, built for long marking sessions.
+   IDEA: the marking sheet: student ink on ruled paper, examiner's red pen in the margin.
+   PICTURE: the live essay with coloured error marks beside the rubric panel, first thing on screen.
+   COLOUR and TYPE: white paper, ballpoint blue ink, examiner red accent; four criterion hues. Be Vietnam Pro + Source Serif 4 for essays.
+   LAYOUT: modest header with the 6-step workflow strip; three-column marking desk that stacks below 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1320);--soft:light-dark(#f3f6fc,#161c2c);--soft2:light-dark(#e9eef8,#1d2538);
+--ink:light-dark(#15203b,#e6ebf6);--mute:light-dark(#5a6684,#9aa6c2);--line:light-dark(#dbe2f0,#2a3350);
+--blue:light-dark(#1d4ed8,#7aa2ff);--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fde8eb,#3a1820);
+--TR:light-dark(#1d4ed8,#7aa2ff);--CC:light-dark(#0b8a78,#43d1bb);--LR:light-dark(#b45d00,#ffad4d);--GRA:light-dark(#b0175a,#ff74b1);
+--ok:light-dark(#0b7a3e,#5fd394);--warn:light-dark(#9a5b00,#f4b860)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:22px;font-weight:800}h2{font-size:26px;font-weight:800;margin-bottom:6px}h3{font-size:17px;font-weight:600;margin:0 0 8px}
+a{color:var(--blue)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:500}
+button:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,mark:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.sm{min-height:32px;padding:4px 10px;font-size:13.5px}button.ghost{border-color:transparent;background:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=number],input:not([type]),textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:16px;min-height:40px;width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+label{font-size:13.5px;color:var(--mute);display:block;margin-bottom:4px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.bar .sub{color:var(--mute);font-size:13.5px}
+.save{margin-inline-start:auto;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}.save.off i{background:var(--warn)}
+nav{display:flex;gap:0;overflow-x:auto;padding:0 max(3vw,14px);border-top:1px solid var(--line)}
+nav a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14.5px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft2);font-size:12px;color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--red)}nav a.on b{background:var(--red);color:#fff}
+main{padding:20px max(3vw,14px) 60px;max-width:1500px;margin:0 auto}
+section[data-v]{display:none}section[data-v].on{display:block}
+.lead{color:var(--mute);max-width:75ch;margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.soft{background:var(--soft);border-color:transparent}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.grow{flex:1 1 180px!important}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:var(--soft2);white-space:nowrap}
+.c-TR{color:var(--TR)}.c-CC{color:var(--CC)}.c-LR{color:var(--LR)}.c-GRA{color:var(--GRA)}
+.bg-TR{background:color-mix(in srgb,var(--TR) 14%,transparent)}.bg-CC{background:color-mix(in srgb,var(--CC) 14%,transparent)}.bg-LR{background:color-mix(in srgb,var(--LR) 16%,transparent)}.bg-GRA{background:color-mix(in srgb,var(--GRA) 14%,transparent)}
+.st{font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.st-chua{background:var(--soft2);color:var(--mute)}.st-dang{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}.st-da{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.st-viet_lai{background:var(--redbg);color:var(--red)}
+.note{border-inline-start:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);padding:8px 12px;border-radius:6px;font-size:14px;margin:8px 0}
+.note.red{border-color:var(--red);background:var(--redbg)}
+.muted{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* marking desk */
+.desk{display:grid;grid-template-columns:260px minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media(max-width:1250px){.desk{grid-template-columns:230px minmax(0,1fr)}.desk .panel{grid-column:1/-1}}
+@media(max-width:900px){.desk{grid-template-columns:1fr}}
+.queue{position:sticky;top:110px;max-height:calc(100vh - 130px);display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.queue{position:static;max-height:none}}
+.qlist{overflow:auto;border:1px solid var(--line);border-radius:10px;flex:1;max-height:60vh}
+.qi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-radius:0;border-inline:0;border-top:0;width:100%;text-align:start;min-height:0}
+.qi:hover{background:var(--soft)}.qi.on{background:var(--soft2);box-shadow:inset 3px 0 var(--red)}
+.qi .n{font-weight:600;font-size:14px}.qi .m{font-size:12px;color:var(--mute)}
+.paper{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.phead{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.essay{font:18px/2 "Source Serif 4",Georgia,serif;padding:18px 22px 22px 60px;white-space:pre-wrap;position:relative;background:repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--blue) 12%,transparent) 35px 36px);background-position:0 22px;color:light-dark(#1b3a8a,#c9d6ff)}
+.essay::before{content:"";position:absolute;inset:0 auto 0 42px;width:2px;background:color-mix(in srgb,var(--red) 45%,transparent)}
+mark{background:none;color:inherit;border-bottom:2.5px solid;padding:0 1px;cursor:pointer;border-radius:2px}
+mark.g-TR{border-color:var(--TR);background:color-mix(in srgb,var(--TR) 10%,transparent)}mark.g-CC{border-color:var(--CC);background:color-mix(in srgb,var(--CC) 12%,transparent)}
+mark.g-LR{border-color:var(--LR);background:color-mix(in srgb,var(--LR) 14%,transparent)}mark.g-GRA{border-color:var(--GRA);background:color-mix(in srgb,var(--GRA) 11%,transparent)}
+mark.s-goi_y{border-bottom-style:dashed}
+mark sup{font:600 10px "Be Vietnam Pro",sans-serif;color:var(--red);margin-inline-start:2px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;padding:12px}
+.photos img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.panel{display:grid;gap:14px}
+.crit{border-top:1px solid var(--line);padding:10px 0}
+.crit:first-of-type{border-top:0}
+.crit .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.vals{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.vals button{min-height:34px;min-width:38px;padding:2px 6px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.vals button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vals button.dr{box-shadow:inset 0 -3px 0 var(--warn)}
+.desc{font-size:13px;color:var(--mute);min-height:2.6em}
+.total{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:10px}
+.total .big{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.err{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.err.flash{animation:fl 1.2s}@keyframes fl{0%{background:var(--redbg)}100%{background:none}}
+.err .fx{grid-column:2/-1}.err s{color:var(--red)}.err ins{text-decoration:none;color:var(--ok);font-weight:600}
+.err.bo{opacity:.45}
+.tpls{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tpls button{font-size:12.5px;min-height:30px;padding:3px 9px;text-align:start;max-width:100%}
+.hist{font-size:13px;border-top:1px dashed var(--line);padding:6px 0}
+/* data viz */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hb{display:grid;grid-template-columns:minmax(0,13em) 1fr 4.5em;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}
+.hb .t{height:16px;background:var(--soft2);border-radius:4px;overflow:hidden}.hb .t i{display:block;height:100%;border-radius:4px}
+.hb.dim{opacity:.35}
+.meter{height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:16px}
+.unit{text-align:start;display:grid;gap:6px;padding:12px;border-radius:10px}.unit.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.preview{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,36px);background:#fff;color:#111;max-height:75vh;overflow:auto}
+.preview.slides{background:var(--soft);padding:12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.preview.slides>.sl{flex:0 0 min(100%,720px);scroll-snap-align:start}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:99;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;z-index:90;padding:16px}.modal.on{display:grid}
+.modal .card{max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:14px}
+.ladder{min-height:300px}
+details summary{cursor:pointer;font-weight:600}
+.auth{max-width:560px;margin:6vh auto;display:grid;gap:6px}.terms li{margin:6px 0}.viewas{background:var(--redbg);color:var(--red);padding:8px max(3vw,14px);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#acct{gap:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.essay{padding-left:34px;font-size:17px}.essay::before{left:20px}.hb{grid-template-columns:minmax(0,8em) 1fr 3.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>Sổ chấm VSTEP Writing</h1>
+    <span class="sub">Task 1 &amp; Task 2 · B1–B2 · sinh viên không chuyên</span>
+    <span class="save off" id="saveState"><i></i><span>Đang kết nối…</span></span>
+    <span class="row" id="acct"></span>
+  </div>
+  <div class="viewas" id="viewas" hidden></div>
+  <nav id="nav" hidden>
+    <a href="#nhap" data-k="nhap"><b>1</b>Nhập bài</a>
+    <a href="#cham" data-k="cham"><b>2</b>Chấm từng bài</a>
+    <a href="#tonghop" data-k="tonghop"><b>3</b>Tổng hợp lỗi</a>
+    <a href="#dashboard" data-k="dashboard"><b>4</b>Dashboard</a>
+    <a href="#hoclieu" data-k="hoclieu"><b>5</b>Học liệu</a>
+    <a href="#lotrinh" data-k="lotrinh"><b>6</b>Lộ trình nâng band</a>
+    <a href="#quantri" data-k="quantri" id="navAdmin" hidden><b>★</b>Quản trị</a>
+    <a href="#mau" data-k="mau"><b>⚙</b>Rubric &amp; mẫu</a>
+    <a href="#xuat" data-k="xuat"><b>↓</b>Xuất dữ liệu</a>
+  </nav>
+</header>
+<div id="auth" class="band"></div>
+<main hidden>
+  <section data-v="nhap"><h2>Nhập bài theo lớp, nhóm và tuần</h2><p class="lead">Mỗi bài thuộc một đợt chấm (lớp · nhóm · tuần · task). Nhập thủ công, tải nhiều file .txt, dán CSV hoặc khôi phục bản sao lưu. Cấu trúc rubric, mã lỗi và mẫu nhận xét được giữ nguyên cho các đợt sau.</p><div id="vNhap"></div></section>
+  <section data-v="cham"><div id="vCham"></div></section>
+  <section data-v="tonghop"><h2>Tổng hợp lỗi phổ biến</h2><p class="lead">Tổng hợp chính thức chỉ mở khi mọi bài trong nhóm hoặc tuần đã được chấm xong (Đã chấm hoặc Cần viết lại) và chỉ tính các lỗi giáo viên đã duyệt. Trước đó bạn có thể xem bản xem trước.</p><div id="vTong"></div></section>
+  <section data-v="dashboard"><h2>Dashboard</h2><div id="vDash"></div></section>
+  <section data-v="hoclieu"><h2>Học liệu từ dữ liệu đã chấm</h2><p class="lead">Worksheet, phiếu sửa bài cá nhân và slide hướng dẫn được tạo từ chính câu sai của sinh viên trong nhóm hoặc tuần đã chọn (ẩn danh, không kèm tên).</p><div id="vHoc"></div></section>
+  <section data-v="lotrinh"><h2>Lộ trình nâng band</h2><div id="vLo"></div></section>
+  <section data-v="mau"><h2>Rubric, mã lỗi và mẫu nhận xét</h2><p class="lead">Chỉnh một lần, dùng lại cho mọi đợt chấm. Xuất cấu hình để mang sang lớp khác.</p><div id="vMau"></div></section>
+  <section data-v="quantri"><h2>Quản trị site</h2><p class="lead">Giáo viên đang dùng site và dữ liệu của họ. Theo điều khoản sử dụng, chủ site được xem dữ liệu để hỗ trợ và cải tiến.</p><div id="vAdmin"></div></section>
+  <section data-v="xuat"><h2>Xuất báo cáo và dữ liệu</h2><div id="vXuat"></div></section>
+</main>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="js/01-core.js"></script>
+<script src="js/02-store.js"></script>
+<script src="js/03-ui.js"></script>
+<script src="js/04-import.js"></script>
+<script src="js/05-mark.js"></script>
+<script src="js/06-analysis.js"></script>
+<script src="js/07-materials.js"></script>
+<script src="js/08-roadmap-config.js"></script>
+<script src="js/09-export.js"></script>
+</body>
+</html>
