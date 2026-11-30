@@ -19,17 +19,19 @@ Site do TS. Nguyễn Phương Bảo Trân (Khoa Ngoại ngữ, Trường Đại 
 ## Dữ liệu và quyền riêng tư
 
 - Repo này **chỉ chứa code**. Không đưa bài viết, ảnh bài làm, tên hay MSSV sinh viên vào repo.
+- Site chỉ lưu mã bài, không lưu họ tên hay MSSV sinh viên; điểm và bậc là ước tính phục vụ dạy học, không phải kết quả thi VSTEP chính thức.
 - Dữ liệu của mỗi giáo viên lưu trong Supabase (các bảng `grading_*`), được bảo vệ bằng Row Level Security: mỗi giáo viên chỉ đọc và sửa dữ liệu của mình; chủ site (cột `is_admin`) được xem, theo điều khoản hiện khi đăng ký.
 - `config.js` chứa khóa *publishable* của Supabase. Khóa này được thiết kế để công khai; tuyệt đối không đưa khóa `service_role` vào repo.
 
 ## Cài đặt (cho người tự triển khai)
 
-1. Tạo project Supabase, chạy `supabase/schema.sql` trong SQL Editor.
+1. Tạo project Supabase, chạy lần lượt `supabase/schema.sql` rồi `supabase/schema_v2_an_toan.sql` trong SQL Editor (v2 thêm duyệt tài khoản, nhật ký truy cập và quyền tự xóa dữ liệu).
 2. Thêm địa chỉ site vào Authentication → URL Configuration → Redirect URLs.
 3. Sửa `config.js` theo URL và khóa publishable của project.
 4. Bật GitHub Pages (nhánh `main`, thư mục gốc).
 5. Đăng ký tài khoản trên site, rồi cấp quyền quản trị:
-   `update public.grading_profiles set is_admin = true where email = '...';`
+   `update public.grading_profiles set is_admin = true, approved = true where email = '...';`
+6. Giáo viên mới đăng ký sẽ ở trạng thái chờ; chủ site duyệt ở trang Quản trị.
 
 ## Đóng góp cải tiến
 
