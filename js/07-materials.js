@@ -1,6 +1,6 @@
 /* ============ 5. MATERIALS ============ */
 const DOCCSS=`body{font:15px/1.55 Arial,sans-serif;color:#111;max-width:800px;margin:24px auto;padding:0 20px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 8px;border-bottom:2px solid #c8102e;padding-bottom:3px}h3{font-size:15px;margin:14px 0 6px}.meta{color:#555;font-size:13px}.rule{background:#f3f6fc;border-left:4px solid #1d4ed8;padding:6px 10px;margin:6px 0}ol li{margin:8px 0}.line{border-bottom:1px dotted #888;height:26px}.wrong{color:#c8102e;text-decoration:underline}.right{color:#0b7a3e;font-weight:bold}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 7px;font-size:13.5px;text-align:left;vertical-align:top}.pb{page-break-before:always;margin-top:36px}.box{border:1px solid #999;padding:8px 12px;margin:8px 0}`;
-const wrapDoc=(title,body)=>`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${DOCCSS}</style></head><body>${body}</body></html>`;
+const wrapDoc=(title,body)=>`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${DOCCSS}</style></head><body>${body}<p class="meta" style="margin-top:28px;border-top:1px solid #ccc;padding-top:8px">${esc(DISCLAIMER)} Tài liệu ẩn danh, chỉ dùng trong lớp học.</p></body></html>`;
 function matData(){const list=inUnit(H.mode,H.unit);const src=H.sug?list:list.filter(e=>DONE(e.status));const A=agg(src,H.sug);return{list,src,A,top:A.rows.slice(0,H.top)}}
 function underline(sent,src){const i=sent.toLowerCase().indexOf(String(src).toLowerCase());return i<0?esc(sent):esc(sent.slice(0,i))+'<span class="wrong">'+esc(sent.slice(i,i+src.length))+'</span>'+esc(sent.slice(i+src.length))}
 function buildWorksheet(D){
@@ -23,7 +23,7 @@ function buildPersonal(D){
 }
 function buildSlides(D){
   const sc=D.src.map(e=>scoreOf(e,true)).filter(Boolean),avg=k=>sc.length?sc.reduce((a,s)=>a+c10(s,k),0)/sc.length:0;
-  const S0=[];S0.push(`<h1>Chữa bài VSTEP Writing</h1><p class="big">${esc(unitLabel(H.unit,H.mode))}</p><p>${D.src.length} bài · ${D.A.total} lỗi được ghi nhận</p>`);
+  const S0=[];S0.push(`<h1>Chữa bài VSTEP Writing</h1><p class="big">${esc(unitLabel(H.unit,H.mode))}</p><p>${D.src.length} bài · ${D.A.total} lỗi được ghi nhận</p><p style="font-size:.7em;color:#555">${esc(DISCLAIMER)}</p>`);
   S0.push(`<h2>Bức tranh chung</h2>${CRIT.map(k=>`<div class="bar"><span>${k} · ${CVI[k]}</span><span class="tr"><i style="width:${avg(k)*10}%"></i></span><b>${f1(avg(k))}/10</b></div>`).join('')}<p>Bậc: ${['Dưới B1','B1','B2','C1'].map(l=>l+' '+sc.filter(s=>lvl(b10(s))===l).length).join(' · ')}</p>`);
   S0.push(`<h2>${D.top.length} lỗi phổ biến nhất</h2><ol>${D.top.map(r=>`<li><b>${esc(codeOf(r.code).label)}</b> – ${r.n} lần, ${r.ess.size} bài</li>`).join('')}</ol>`);
   D.top.forEach(r=>S0.push(`<h2>${esc(codeOf(r.code).label)}</h2><p class="rule">${esc(codeOf(r.code).rule)}</p>${r.ex.slice(0,3).map(x=>`<p><span class="wrong">${esc(x.src)}</span> → <span class="right">${esc(x.fix)}</span></p>`).join('')}`));
